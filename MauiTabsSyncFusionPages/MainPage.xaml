@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sfToolkit="http://schemas.syncfusion.com/maui/toolkit"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:local="clr-namespace:MauiTabsSyncFusionPages"
+             x:Name="MainPageName"
+             x:Class="MauiTabsSyncFusionPages.MainPage">
+
+    
+    
+    <ScrollView>
+        <sfToolkit:SfTabView x:Name="TabView" SelectionChanged="TabView_SelectionChanged">
+            
+            <sfToolkit:SfTabView.Behaviors>
+                <toolkit:EventToCommandBehavior 
+                    EventName="SelectionChanged"
+                    x:TypeArguments="sfToolkit:TabSelectionChangedEventArgs"
+                    Command="{Binding TabSelectionChangedEventArgs}"
+                    BindingContext="{Binding Path=BindingContext, Source={x:Reference Name=MainPageName}, x:DataType=ContentPage}"
+                    /> 
+            </sfToolkit:SfTabView.Behaviors>
+                
+            <local:CustomTabItem x:Name="tab1" Header="Tab1" >
+                <local:CustomTabItem.Page>
+                    <local:Tab1ContentPage/>
+                </local:CustomTabItem.Page>
+            </local:CustomTabItem>
+            <local:CustomTabItem x:Name="tab2" Header="Tab2" >
+                <local:CustomTabItem.Page>
+                    <local:Tab2ContentPage/>
+                </local:CustomTabItem.Page>
+            </local:CustomTabItem>
+
+        </sfToolkit:SfTabView>
+    </ScrollView>
+    
+    
+
+</ContentPage>
