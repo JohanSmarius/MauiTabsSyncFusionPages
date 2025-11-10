@@ -24,7 +24,7 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="local:Info">
                     <Border Margin="10" Padding="10" Stroke="LightGray" StrokeShape="RoundRectangle 5">
-                        <Label Text="{Binding Name}" FontSize="16" TextColor="Black" />
+                        <Label Text="{Binding Name}"  />
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
