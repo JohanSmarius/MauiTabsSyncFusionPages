@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:MauiTabsSyncFusionPages"
+             x:Class="MauiTabsSyncFusionPages.Resources.Styles.AppStyles">
+
+    <!--
+        XLS0431: Invalid value for property 'TargetType': 'CustomTabItem'
+        Fix: Ensure 'CustomTabItem' is a valid, accessible type in XAML.
+        If 'CustomTabItem' is a custom control, you must declare its namespace.
+        Example: xmlns:controls="clr-namespace:YourNamespace"
+        Then use: TargetType="controls:CustomTabItem"
+        Replace 'YourNamespace' with the actual namespace of CustomTabItem.
+    -->
+
+    <!-- Example fix, update the xmlns:controls as needed -->
+    <ResourceDictionary >
+        <Style TargetType="controls:CustomTabItem">
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+        </Style>
+    </ResourceDictionary>
+
+</ResourceDictionary>
